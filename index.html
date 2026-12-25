@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FOCUS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>FOCUS — Habit Matrix</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#191919;--line:#292929;--muted:#858585;--gold:#d8b66a;--white:#f4f1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:18px 17px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 25px}.brand{font-family:Georgia,serif;font-size:37px;letter-spacing:-2px}.date{color:var(--muted);font-size:12px;text-align:right;line-height:1.6}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.hero{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(145deg,#191714,#101010 60%);display:flex;align-items:center;justify-content:space-between;gap:14px}.hero h1{font:30px Georgia,serif;margin:7px 0}.hero p{color:var(--muted);margin:0;font-size:13px}.ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress,0%),#333 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#151412}.ring strong{position:relative;font-size:20px}.section{margin-top:27px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section h2{font-size:15px;font-weight:600;letter-spacing:.3px;margin:0}.small{color:var(--muted);font-size:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.habit{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #242424}.habit:last-child{border:0;padding-bottom:0}.habit:first-child{padding-top:0}.check{width:25px;height:25px;border:1px solid #555;border-radius:8px;background:transparent;color:#111;display:grid;place-items:center;flex-shrink:0}.check.done{background:var(--gold);border-color:var(--gold)}.habit-name{flex:1}.habit-name b{display:block;font-size:14px;font-weight:500}.habit-name span{font-size:11px;color:var(--muted)}.streak{color:var(--gold);font-size:11px}.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{min-width:0;flex:1;background:#0d0d0d;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--white);outline:none}.goldbtn{background:var(--gold);border:0;border-radius:10px;padding:0 15px;color:#17130a;font-weight:700}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#151515;border:1px solid var(--line);border-radius:10px;text-align:center;padding:9px 2px;color:var(--muted);font-size:10px}.day b{display:block;color:var(--white);font-size:13px;margin-top:5px}.day.today{border-color:var(--gold);color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}.stat strong{font:27px Georgia,serif;display:block;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #242424}.task:last-child{border:0}.task input{accent-color:var(--gold);width:17px;height:17px}.task.done span{text-decoration:line-through;color:#777}.nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0b0bee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;z-index:5}.nav button{background:transparent;color:var(--muted);border:0;padding:9px 13px;border-radius:10px;font-size:11px}.nav button.active{background:#252117;color:var(--gold)}.view{display:none}.view.active{display:block}.matrix{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cell{aspect-ratio:1;border-radius:4px;background:#222}.cell.level1{background:#6b5730}.cell.level2{background:#a98542}.cell.level3{background:#e0bc70}.bar{height:7px;background:#292929;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:18px}.foot{color:#555;text-align:center;font-size:10px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="eyebrow">Discipline · Consistency</div><div class="brand">FOCUS</div></div><div class="date" id="todayLabel"></div></header>
+<div class="view active" id="home">
+<section class="hero"><div><div class="eyebrow">Your daily progress</div><h1>Stay focused.</h1><p id="quote">Маленькие действия. Большие результаты.</p></div><div class="ring" id="ring"><strong id="percent">0%</strong></div></section>
+<section class="section"><div class="section-head"><h2>Habit matrix</h2><span class="small" id="habitCount">0 привычек</span></div><div class="card" id="habitList"></div><div class="addrow"><input id="newHabit" maxlength="35" placeholder="Новая привычка…"><button class="goldbtn" id="addHabit">＋</button></div></section>
+<section class="section"><div class="section-head"><h2>Эта неделя</h2><span class="small">Активность</span></div><div class="week" id="week"></div></section>
+<section class="section"><div class="section-head"><h2>Daily tasks</h2><span class="small" id="taskCount"></span></div><div class="card" id="taskList"></div><div class="addrow"><input id="newTask" maxlength="55" placeholder="Добавить задачу…"><button class="goldbtn" id="addTask">＋</button></div></section>
+</div>
+<div class="view" id="statsView">
+<section class="hero"><div><div class="eyebrow">Consistency report</div><h1>Keep the pace.</h1><p>Твой прогресс сохраняется на этом устройстве.</p></div></section>
+<section class="section"><div class="stats"><div class="stat"><strong id="statRate">0%</strong><span>Выполнение сегодня</span></div><div class="stat"><strong id="statDone">0</strong><span>Отметок сегодня</span></div><div class="stat"><strong id="statHabits">0</strong><span>Активных привычек</span></div><div class="stat"><strong id="statTasks">0</strong><span>Задач выполнено</span></div></div></section>
+<section class="section"><div class="section-head"><h2>Последние 28 дней</h2><span class="small">Habit activity</span></div><div class="card"><div class="matrix" id="matrix"></div><div class="small" style="margin-top:12px">Меньше активности ← <span style="color:var(--gold)">■ ■ ■</span> → больше</div></div></section>
+</div>
+<div class="view" id="settingsView">
+<section class="hero"><div><div class="eyebrow">Personal workspace</div><h1>Your system.</h1><p>Настрой приложение под себя.</p></div></section>
+<section class="section card"><h2>Данные</h2><p class="small">Привычки и отметки хранятся локально в браузере на этом iPhone.</p><button class="goldbtn" id="export" style="padding:12px;margin-top:10px">Экспортировать данные</button><button id="reset" style="display:block;margin-top:15px;background:none;border:0;color:#bd7777;padding:8px 0">Сбросить все данные</button></section>
+</div>
+<div class="foot">FOCUS · BUILD YOUR CONSISTENCY</div>
+</div>
+<nav class="nav"><button class="active" data-view="home">TODAY</button><button data-view="statsView">STATS</button><button data-view="settingsView">SETTINGS</button></nav>
+<script>
+const KEY='focus-pwa-v1', today=()=>new Date().toISOString().slice(0,10);
+const initial={habits:['Проснуться вовремя','Медитация','Тренировка','Холодный душ','Глубокая работа','Читать 10 страниц','Учить язык','Лечь спать вовремя'].map((name,i)=>({id:i+1,name})),tasks:['Запланировать день','Сделать главное дело','Подготовить вещи на завтра'],checks:{},taskChecks:{}};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||initial}catch{data=initial}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function checked(id){return !!(data.checks[today()]||{})[id]}
+function render(){
+ const d=today(),done=data.habits.filter(h=>checked(h.id)).length,pct=data.habits.length?Math.round(done/data.habits.length*100):0;
+ document.getElementById('todayLabel').innerHTML=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('percent').textContent=pct+'%';document.getElementById('ring').style.setProperty('--progress',pct+'%');
+ document.getElementById('habitCount').textContent=data.habits.length+' привычек';
+ document.getElementById('habitList').innerHTML=data.habits.map(h=>`<div class="habit"><button class="check ${checked(h.id)?'done':''}" data-check="${h.id}">${checked(h.id)?'✓':''}</button><div class="habit-name"><b>${esc(h.name)}</b><span>Ежедневная привычка</span></div><span class="streak">◆</span></div>`).join('')||'<div class="empty">Добавь первую привычку</div>';
+ document.getElementById('taskList').innerHTML=data.tasks.map((t,i)=>`<label class="task ${(data.taskChecks[d]||[]).includes(i)?'done':''}"><input type="checkbox" data-task="${i}" ${(data.taskChecks[d]||[]).includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')||'<div class="empty">Задач пока нет</div>';
+ let td=(data.taskChecks[d]||[]).length;document.getElementById('taskCount').textContent=td+'/'+data.tasks.length+' готово';
+ document.getElementById('week').innerHTML=Array.from({length:7},(_,i)=>{let x=new Date();x.setDate(x.getDate()-6+i);let k=x.toISOString().slice(0,10),n=data.habits.filter(h=>(data.checks[k]||{})[h.id]).length;return `<div class="day ${k===d?'today':''}">${x.toLocaleDateString('ru-RU',{weekday:'short'})}<b>${n}/${data.habits.length}</b></div>`}).join('');
+ document.getElementById('statRate').textContent=pct+'%';document.getElementById('statDone').textContent=done;document.getElementById('statHabits').textContent=data.habits.length;document.getElementById('statTasks').textContent=td;
+ document.getElementById('matrix').innerHTML=Array.from({length:28},(_,i)=>{let x=new Date();x.setDate(x.getDate()-(27-i));let k=x.toISOString().slice(0,10),n=data.habits.filter(h=>(data.checks[k]||{})[h.id]).length,l=n===0?'':n<=Math.ceil(data.habits.length/3)?'level1':n<=Math.ceil(data.habits.length*2/3)?'level2':'level3';return `<div class="cell ${l}" title="${k}: ${n}"></div>`}).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-check]');if(b){let id=b.dataset.check;data.checks[today()]??={};data.checks[today()][id]=!data.checks[today()][id];save()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-task]')){data.taskChecks[today()]??=[];let i=+e.target.dataset.task,a=data.taskChecks[today()];data.taskChecks[today()]=e.target.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}});
+document.getElementById('addHabit').onclick=()=>{let x=document.getElementById('newHabit'),v=x.value.trim();if(v){data.habits.push({id:Date.now(),name:v});x.value='';save()}};
+document.getElementById('addTask').onclick=()=>{let x=document.getElementById('newTask'),v=x.value.trim();if(v){data.tasks.push(v);x.value='';save()}};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));});
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='focus-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('reset').onclick=()=>{if(confirm('Удалить все привычки и отметки?')){data=JSON.parse(JSON.stringify(initial));save()}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
